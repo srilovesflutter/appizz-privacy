@@ -170,7 +170,8 @@
       <section id="collect">
         <h2>2. Information we collect</h2>
         <p><strong>Account and sign-in.</strong> You can start as a guest. In that case an anonymous Firebase account is created for this device. To pay, to use Showcase features that need a real account, or to ask to test an app, you sign in with Google. When you sign in, we receive your Google account email and name. We store your email and display name on your Appizz user profile, together with your account identifier. Google sign-in and Firebase Authentication also keep the usual sign-in profile for that account, which may include a profile photo if your Google account has one. We do not separately store a profile photo in our Appizz database.</p>
-        <p><strong>Chats, messages and app plans.</strong> We store the messages you type, replies from our bots, chat titles you set, and the app plan and build details created from the chat. That can include the idea you describe and anything else you put in the chat. Build records may include the app name, package name, test link, Play app identifier, version and status, and the email we use to add you as a tester of your own app. A uniqueness decision may also be stored on the chat (whether we may offer to host a public listing on the Appizz Play account), including a short reason, who decided, and a later human review.</p>
+        <p><strong>Chats, messages and app plans.</strong> We store the messages you type, replies from our bots, chat titles you set, and the app plan and build details created from the chat. That can include the idea you describe, photos you attach, and anything else you put in the chat. Build records may include the app name, package name, test link, Play app identifier, version and status, and the email we use to add you as a tester of your own app. A uniqueness decision may also be stored on the chat (whether we may offer to host a public listing on the Appizz Play account), including a short reason, who decided, and a later human review.</p>
+        <p><strong>Chat photos.</strong> You can attach up to 4 photos to a chat message. You may choose them from your gallery or take a photo with the system camera, add an optional caption, or send a photo alone. Each photo is resized to at most 1600 pixels and compressed to at most 900 KB before it is stored. Allowed types are JPEG, PNG, and WebP. The photo bytes are stored in that chat in Cloud Firestore, not in Firebase Storage. Only the chat owner can read, add, or delete those photos. Appizz bots can also post images in the chat, including a preview of a proposed change. Deleting the chat deletes its photos. Older app versions that cannot display photos still show the caption, or “📷 Photo”. The Appizz app does not declare a camera or photo-library permission; choosing a photo uses Android’s system photo picker, and taking a photo uses the system camera.</p>
         <p><strong>Purchases and payment history.</strong> If you buy a chat build or a renewal (currently ₹799) through Google Play Billing, Google processes the payment. We receive and store the product, amount, currency, order ID, purchase time, the date the paid edit window ends, a hash of the purchase token, and which chat the payment is for. We do not receive your full payment card number. A subscription record may also be stored on your profile if you previously used an older product.</p>
         <p><strong>Push notifications.</strong> With your permission (including the notifications permission on Android 13 and later), we store a Firebase Cloud Messaging device token on your user profile so we can notify you about chat replies, tester interest, Showcase comments, when test access is ready, and updates to the Appizz app.</p>
         <p><strong>Showcase.</strong> If you agree to feature your app, we publish a Showcase post with the app name, category, a short description, the package name, and later an icon and screenshots of the app. We store your yes or no and the time you gave it. If you like a post, we store that like against your account. If you comment, we store your account identifier, the display name from your Google account (or “Appizz user” if no name is available), and the comment text.</p>
@@ -180,7 +181,6 @@
         <p>The Appizz app does <strong>not</strong>:</p>
         <ul>
           <li>Collect precise location, contacts, or phone-book data</li>
-          <li>Request camera or photo-library access</li>
           <li>Receive your full payment card number</li>
           <li>Include advertising, analytics, or crash-reporting SDKs</li>
           <li>Sell your personal information</li>
@@ -194,7 +194,7 @@
         <h2>3. How we use information</h2>
         <p>We use this information to:</p>
         <ul>
-          <li>Create and maintain your account, keep your chats, generate replies and app plans, build and test your app, show your payment history, and send the notifications you have allowed</li>
+          <li>Create and maintain your account, keep your chats (including photos you send and images our bots post), generate replies and app plans, build and test your app, show your payment history, and send the notifications you have allowed</li>
           <li>Process payments through Google Play and apply the 30-day edit window to the correct chat</li>
           <li>Feature your app in Showcase only if you consent, and let other signed-in users like, comment, and request to test it</li>
           <li>Add tester emails to Google Play tester lists: your email for the test link to your own app, and a requester’s email if you approve them</li>
@@ -211,7 +211,7 @@
         <p>We share information with:</p>
         <ul>
           <li><strong>Google, as a service provider.</strong> Google sign-in, Firebase Authentication, Cloud Firestore, Cloud Functions, Firebase Cloud Messaging, Google Play Billing, and Google Play Console (including tester lists and, where relevant, store listings). If your app needs a backend, we may also create a Firebase project for that app under Appizz.</li>
-          <li><strong>Automated assistant services</strong> that generate chat replies and help us plan and build your app. They receive your chat messages and a user identifier, and they can read the chat and plan in order to reply and build.</li>
+          <li><strong>Automated assistant services</strong> that generate chat replies and help us plan and build your app. They receive your chat messages and a user identifier, and they can read the chat, including photos you send, and the plan in order to reply and build.</li>
           <li><strong>The people who operate Appizz</strong>, including anyone who reviews uniqueness decisions, adds testers in Play Console, handles support, or builds and publishes test versions of your app.</li>
           <li><strong>Other Appizz users, when you choose.</strong> A Showcase post you consent to shows the app name, description, icon and screenshots. Comments show your display name and the comment. If you ask to test an app, the owner sees your email. If you approve a tester, we use their email to give them Play test access.</li>
         </ul>
@@ -222,7 +222,7 @@
       <section id="store">
         <h2>5. Storage and retention</h2>
         <p>Appizz data is stored in Google Firebase and related Google services. Our Cloud Functions run in the asia-south1 region.</p>
-        <p>Chats and messages are kept until you delete that chat in the app, or until we delete them when you ask us to delete your account. Deleting a chat removes that chat and its messages. It does not automatically remove payment records, Showcase posts, likes, comments, or tester requests tied to that app. You can withdraw Showcase consent, which hides the post, and you can delete your own comments and likes.</p>
+        <p>Chats and messages are kept until you delete that chat in the app, or until we delete them when you ask us to delete your account. Deleting a chat removes that chat, its messages, and its photos. It does not automatically remove payment records, Showcase posts, likes, comments, or tester requests tied to that app. You can withdraw Showcase consent, which hides the post, and you can delete your own comments and likes.</p>
         <p>Your account profile, payment records, support requests, uniqueness decisions, and tester requests are kept for as long as needed to provide the service, handle refunds and accounting, prevent a purchase from being reused, and respond to your requests. You can ask us to delete this data as described below.</p>
         <p>A device notification token is updated while you use the app on that device, and it is removed from the previous account when you sign out there. Appearance settings stay on the device until you clear the app’s storage or uninstall it.</p>
         <p>If we operate a Firebase project for an app we built for you, data in that project is retained to run the app until the project is transferred or closed.</p>
@@ -230,7 +230,7 @@
 
       <section id="security">
         <h2>6. Security</h2>
-        <p>We use Google’s authentication and access controls, including Firestore security rules so that you can typically read only your own chats, payments and support requests. Showcase posts are visible to others only while they are approved and you still consent. Purchase tokens are stored as hashes in our records. No method of transmission or storage is completely secure.</p>
+        <p>We use Google’s authentication and access controls, including Firestore security rules so that you can typically read only your own chats, payments and support requests. Chat photos are stored in the same chat and can be read, added, or deleted only by the chat owner. Showcase posts are visible to others only while they are approved and you still consent. Purchase tokens are stored as hashes in our records. No method of transmission or storage is completely secure.</p>
       </section>
 
       <section id="children">
@@ -244,7 +244,7 @@
         <p>You can:</p>
         <ul>
           <li>Sign out in the app. Your chats stay saved to the Google account you signed in with, and you continue on that device as a new guest</li>
-          <li>Delete a chat in the app, which removes that chat and its messages. Related payment records or Showcase activity may remain, as described above</li>
+          <li>Delete a chat in the app, which removes that chat, its messages, and its photos. Related payment records or Showcase activity may remain, as described above</li>
           <li>Withdraw Showcase consent, which hides your post; delete your own comments or likes; and approve or decline tester requests you received</li>
           <li>Turn off notifications in your Android settings</li>
           <li>Clear the on-device appearance setting by clearing the app’s storage or uninstalling the app</li>
