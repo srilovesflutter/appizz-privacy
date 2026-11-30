@@ -5,6 +5,7 @@ Public privacy policies published by Srikanthbollojula (Bollojula Srikanth), hos
 - Appizz (`com.appizz.app`): https://srilovesflutter.github.io/appizz-privacy/appizz/privacy.html
 - Snake Rush: Neon Coil (`com.appizz.snakerush`): https://srilovesflutter.github.io/appizz-privacy/snake-rush/privacy.html
 - Brick Blast: Neon Pulse (`com.appizz.brickblast`): https://srilovesflutter.github.io/appizz-privacy/brick-blast/privacy.html
+- Auto Runner Tracker (`com.appizz.autorunnertracker`): https://srilovesflutter.github.io/appizz-privacy/auto-runner-tracker/privacy.html
 
 The Appizz page is the policy for the Appizz app itself (accounts, chats, payments, Showcase and related data). Snake Rush and Brick Blast are offline arcade titles and do not collect personal data.
 
